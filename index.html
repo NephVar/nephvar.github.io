@@ -1,0 +1,526 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>NephVar | Kidney Proteome</title>
+
+<meta name="description" content="An integrated research platform for the kidney proteome, genetic variation and protein biophysics.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --serif: 'Instrument Serif', Georgia, serif;
+    --sans: 'Syne', system-ui, sans-serif;
+    --mono: 'DM Mono', monospace;
+
+    --ink: #16202b;
+    --soft: #5d6b78;
+    --line: #e6e9ee;
+    --bg: #f7f9fb;
+    --white: #ffffff;
+
+    --blue: #245e8e;
+    --teal: #24796f;
+    --max: 1080px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--sans);
+    color: var(--ink);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: inherit;
+}
+
+.wrap {
+    width: min(var(--max), calc(100% - 48px));
+    margin: 0 auto;
+}
+
+/* Header */
+
+header {
+    background: var(--white);
+    border-bottom: 1px solid var(--line);
+}
+
+.nav {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.wordmark {
+    font-family: var(--serif);
+    font-size: 30px;
+    line-height: 1;
+    text-decoration: none;
+}
+
+.wordmark em {
+    color: var(--blue);
+    font-weight: 400;
+}
+
+.navlink {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--soft);
+}
+
+.navlink:hover {
+    color: var(--blue);
+}
+
+/* Hero */
+
+main {
+    flex: 1;
+    padding: 80px 0;
+}
+
+.hero {
+    max-width: 800px;
+    margin-bottom: 50px;
+}
+
+.kicker {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin: 0 0 14px;
+}
+
+h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(44px, 7vw, 72px);
+    line-height: 1;
+    letter-spacing: -.01em;
+    margin: 0;
+}
+
+.intro {
+    max-width: 730px;
+    color: var(--soft);
+    font-size: 16px;
+    line-height: 1.65;
+    margin: 20px 0 0;
+}
+
+.rule {
+    border: 0;
+    height: 1px;
+    background: var(--line);
+    margin: 34px 0 28px;
+}
+
+.section-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--soft);
+    margin: 0 0 18px;
+}
+
+/* Research modules */
+
+.modules {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.module {
+    --accent: var(--blue);
+    --tint: #eef4fa;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 32px;
+    min-height: 350px;
+
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--accent);
+    border-radius: 12px;
+
+    text-decoration: none;
+    box-shadow: 0 5px 18px #233e5610;
+    transition: transform .2s, box-shadow .2s,
+                border-color .2s;
+}
+
+.module.phospho {
+    --accent: var(--teal);
+    --tint: #eaf5f2;
+}
+
+.module:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    box-shadow: 0 10px 28px #233e561a;
+}
+
+.module-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    background: var(--tint);
+    color: var(--accent);
+
+    display: grid;
+    place-items: center;
+    margin-bottom: 24px;
+}
+
+.module-icon svg {
+    width: 34px;
+    height: 34px;
+}
+
+.module-label {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 7px;
+}
+
+.module h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 38px;
+    line-height: 1.1;
+    margin: 0 0 12px;
+}
+
+.module p {
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--soft);
+    margin: 0 0 24px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    padding: 0;
+    margin: 0 0 24px;
+    list-style: none;
+}
+
+.tags li {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--accent);
+    background: var(--tint);
+    padding: 5px 9px;
+    border-radius: 4px;
+}
+
+.module-action {
+    width: 100%;
+    margin-top: auto;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+}
+
+.arrow {
+    font-size: 21px;
+}
+
+a:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 5px;
+}
+
+/* Footer */
+
+.note {
+    margin: 28px 0 0;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--soft);
+}
+
+footer {
+    background: var(--white);
+    border-top: 1px solid var(--line);
+}
+
+.foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 24px 0;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--soft);
+}
+
+.foot a {
+    text-decoration: none;
+}
+
+.foot a:hover {
+    color: var(--blue);
+}
+
+/* Mobile */
+
+@media (max-width: 720px) {
+    main {
+        padding: 50px 0;
+    }
+
+    .modules {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .module {
+        padding: 25px;
+        min-height: 300px;
+    }
+
+    .wordmark {
+        font-size: 26px;
+    }
+
+    .hero {
+        margin-bottom: 35px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .module {
+        transition: none;
+    }
+
+    .module:hover {
+        transform: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navigation -->
+
+<header>
+    <nav class="wrap nav" aria-label="Main navigation">
+
+        <a class="wordmark" href="/">
+            Neph<em>Var</em> Proteome
+        </a>
+
+        <a class="navlink"
+           href="https://github.com/NephVar-Registry/nephvar-registry.github.io">
+            GitHub &#8599;
+        </a>
+
+    </nav>
+</header>
+
+<main class="wrap">
+
+    <!-- Landing page introduction -->
+
+    <section class="hero">
+
+        <p class="kicker">NephVar Research Initiative</p>
+
+        <h1>The kidney proteome</h1>
+
+        <p class="intro">
+            An integrated research portal for exploring the
+            molecular architecture of kidney disease,
+            connecting genetic variation with protein structure
+            and post-translational regulation.
+        </p>
+
+    </section>
+
+    <hr class="rule">
+
+    <section aria-labelledby="resources">
+
+        <h2 class="section-label" id="resources">
+            Explore the resources
+        </h2>
+
+        <div class="modules">
+
+            <!-- MODULE 1: NEPHVAR -->
+
+            <a class="module"
+               href="https://nephvar.github.io/NephVar">
+
+                <div class="module-icon">
+                    <svg viewBox="0 0 40 40"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         aria-hidden="true">
+
+                        <path d="M9 4c18 0 4 32 22 32
+                                 M31 4C13 4 27 36 9 36
+                                 M13 9h14
+                                 M14 15h12
+                                 M14 25h12
+                                 M13 31h14"/>
+                    </svg>
+                </div>
+
+                <span class="module-label">
+                    Genetic variants and Protein Biophysics
+                </span>
+
+                <h2>NephVar</h2>
+
+                <p>
+                    Explore the original NephVar registry and
+                    its supplementary datasets on genetic
+                    variants, variant classification and the
+                    molecular architecture of early-onset
+                    chronic kidney disease.
+                </p>
+
+                <ul class="tags">
+                    <li>Genetic variants</li>
+                    <li>Protein structures</li>
+                    <li>Variant classification</li>
+                </ul>
+
+                <span class="module-action">
+                    Explore NephVar
+                    <span class="arrow">&#8594;</span>
+                </span>
+
+            </a>
+
+            <!-- MODULE 2: PHOSPHOPROTEOME -->
+
+            <a class="module phospho"
+               href="https://nephvar.github.io/Phosphoproteome/">
+
+                <div class="module-icon">
+                    <svg viewBox="0 0 40 40"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         aria-hidden="true">
+
+                        <path d="M5 28c5-14 10 9 16-6s9-5 14-12"/>
+                        <circle cx="11" cy="15" r="5"/>
+                        <path d="M11 20v5
+                                 M9.5 17v-4h2
+                                 a1 1 0 0 1 0 2h-2"/>
+                        <circle cx="29" cy="29" r="5"/>
+                        <path d="M27.5 31v-4h2
+                                 a1 1 0 0 1 0 2h-2
+                                 M29 24v-7"/>
+                    </svg>
+                </div>
+
+                <span class="module-label">
+                    Post-translational modifications
+                </span>
+
+                <h2>Phosphoproteome</h2>
+
+                <p>
+                    Explore phosphorylation in kidney
+                    disease-associated proteins, including
+                    phosphosites, kinase recognition motifs,
+                    intrinsic disorder and variant-associated
+                    changes in phosphorylation.
+                </p>
+
+                <ul class="tags">
+                    <li>Phosphosites</li>
+                    <li>Kinase motifs</li>
+                    <li>Intrinsic disorder</li>
+                </ul>
+
+                <span class="module-action">
+                    Explore Phosphoproteome
+                    <span class="arrow">&#8594;</span>
+                </span>
+
+            </a>
+
+        </div>
+
+        <p class="note">
+            For research use. Data and computational predictions
+            are not intended for clinical decision-making.
+        </p>
+
+    </section>
+
+</main>
+
+<!-- Footer -->
+
+<footer>
+    <div class="wrap foot">
+
+        <span>NephVar &middot; Kidney Proteome</span>
+
+        <a href="https://github.com/NephVar-Registry/nephvar-registry.github.io">
+            Source code and data &#8599;
+        </a>
+
+    </div>
+</footer>
+
+</body>
+</html>
