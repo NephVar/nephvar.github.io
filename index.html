@@ -8,6 +8,9 @@
 
 <title>NephVar Precision Medicine Initiative</title>
 
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+
 <meta name="description" content="NephVar Precision Medicine Initiative">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -244,6 +247,12 @@ body {
     letter-spacing: .04em;
     color: var(--faint);
     line-height: 1.8;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
 }
 
 .foot a {
@@ -273,7 +282,9 @@ body {
     justify-content: flex-end;
     align-items: center;
     gap: 8px;
-    margin-top: 18px;
+    margin-top: 0;
+    margin-left: auto;
+    flex-shrink: 0;
 }
 
 .flags svg {
@@ -384,9 +395,10 @@ body {
 
     <footer class="foot">
 
-        &copy; NephVar Precision Medicine Initiative.
-        &middot;
-        
+        <span>
+            &copy; NephVar Precision Medicine Initiative. &middot;
+        </span>
+
         <!-- American and British flags -->
 
         <div class="flags" aria-label="United States and United Kingdom">
