@@ -2,525 +2,545 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>NephVar | Kidney Proteome</title>
+<title>NephVar Precision Medicine Initiative</title>
 
-<meta name="description" content="An integrated research platform for the kidney proteome, genetic variation and protein biophysics.">
+<meta name="description" content="NephVar Precision Medicine Initiative: research resources for genetic variation, protein biophysics and the kidney phosphoproteome.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 
 <style>
+
 :root {
     --serif: 'Instrument Serif', Georgia, serif;
     --sans: 'Syne', system-ui, sans-serif;
-    --mono: 'DM Mono', monospace;
+    --mono: 'DM Mono', ui-monospace, monospace;
 
+    --accent: #1f6fa8;
     --ink: #16202b;
     --soft: #5d6b78;
+    --faint: #8a96a3;
     --line: #e6e9ee;
-    --bg: #f7f9fb;
-    --white: #ffffff;
-
-    --blue: #245e8e;
-    --teal: #24796f;
-    --max: 1080px;
+    --bg: #fbfaf7;
 }
 
 * {
     box-sizing: border-box;
 }
 
-html {
-    scroll-behavior: smooth;
-}
-
 body {
     margin: 0;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
     font-family: var(--sans);
     color: var(--ink);
     background: var(--bg);
     -webkit-font-smoothing: antialiased;
 }
 
-a {
-    color: inherit;
-}
-
 .wrap {
-    width: min(var(--max), calc(100% - 48px));
+    max-width: 1020px;
+    min-height: 100vh;
+    min-height: 100svh;
     margin: 0 auto;
-}
-
-/* Header */
-
-header {
-    background: var(--white);
-    border-bottom: 1px solid var(--line);
-}
-
-.nav {
-    min-height: 76px;
+    padding: 60px 22px 24px;
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
+    flex-direction: column;
 }
 
-.wordmark {
-    font-family: var(--serif);
-    font-size: 30px;
-    line-height: 1;
-    text-decoration: none;
-}
-
-.wordmark em {
-    color: var(--blue);
-    font-weight: 400;
-}
-
-.navlink {
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-    text-decoration: none;
-    color: var(--soft);
-}
-
-.navlink:hover {
-    color: var(--blue);
-}
-
-/* Hero */
-
-main {
-    flex: 1;
-    padding: 80px 0;
-}
-
-.hero {
-    max-width: 800px;
-    margin-bottom: 50px;
-}
+/* Branding */
 
 .kicker {
     font-family: var(--mono);
     font-size: 11px;
+    font-weight: 400;
     letter-spacing: .22em;
     text-transform: uppercase;
-    color: var(--blue);
-    margin: 0 0 14px;
+    color: var(--accent);
+    margin-bottom: 14px;
 }
 
-h1 {
+.brand {
     font-family: var(--serif);
     font-weight: 400;
-    font-size: clamp(44px, 7vw, 72px);
-    line-height: 1;
+    font-size: 64px;
+    line-height: .95;
     letter-spacing: -.01em;
     margin: 0;
 }
 
-.intro {
-    max-width: 730px;
+.brand .v {
+    font-style: italic;
+    color: var(--accent);
+}
+
+.tag {
+    font-size: 15.5px;
+    line-height: 1.55;
     color: var(--soft);
-    font-size: 16px;
-    line-height: 1.65;
-    margin: 20px 0 0;
+    max-width: 640px;
+    margin: 16px 0 0;
+    font-weight: 400;
+}
+
+.tag em {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 18px;
+    color: var(--ink);
+}
+
+.meta {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 400;
+    color: var(--faint);
+    margin: 13px 0 10px;
+    text-transform: uppercase;
+    letter-spacing: .06em;
 }
 
 .rule {
-    border: 0;
+    width: 100%;
+    flex-shrink: 0;
     height: 1px;
     background: var(--line);
     margin: 34px 0 28px;
+    border: 0;
 }
 
-.section-label {
+.shead {
     font-family: var(--mono);
     font-size: 11px;
     font-weight: 400;
     letter-spacing: .2em;
     text-transform: uppercase;
-    color: var(--soft);
+    color: var(--faint);
     margin: 0 0 18px;
 }
 
-/* Research modules */
+/* Research resource cards */
 
-.modules {
+.grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
+    gap: 18px;
 }
 
-.module {
-    --accent: var(--blue);
-    --tint: #eef4fa;
-
+.card {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    padding: 32px;
-    min-height: 350px;
-
-    background: var(--white);
-    border: 1px solid var(--line);
-    border-top: 3px solid var(--accent);
-    border-radius: 12px;
 
     text-decoration: none;
-    box-shadow: 0 5px 18px #233e5610;
-    transition: transform .2s, box-shadow .2s,
-                border-color .2s;
+    color: inherit;
+    background: #fff;
+
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 26px 24px 22px;
+    overflow: hidden;
+
+    transition:
+        transform .16s ease,
+        box-shadow .16s ease,
+        border-color .16s ease;
 }
 
-.module.phospho {
-    --accent: var(--teal);
-    --tint: #eaf5f2;
+.card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--accent);
 }
 
-.module:hover {
-    transform: translateY(-4px);
-    border-color: var(--accent);
-    box-shadow: 0 10px 28px #233e561a;
+.card.live:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 38px rgba(20, 30, 45, .13);
+    border-color: #cdd9e4;
 }
 
-.module-icon {
-    width: 56px;
-    height: 56px;
-    border-radius: 12px;
-    background: var(--tint);
-    color: var(--accent);
-
-    display: grid;
-    place-items: center;
-    margin-bottom: 24px;
+.card:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
 }
 
-.module-icon svg {
-    width: 34px;
-    height: 34px;
-}
-
-.module-label {
+.cnum {
     font-family: var(--mono);
-    font-size: 10.5px;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 7px;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: .12em;
+    color: var(--faint);
+    margin-bottom: 12px;
 }
 
-.module h2 {
+.abbr {
     font-family: var(--serif);
     font-weight: 400;
-    font-size: 38px;
-    line-height: 1.1;
-    margin: 0 0 12px;
+    font-size: 34px;
+    line-height: 1;
+    letter-spacing: 0;
+    margin-bottom: 5px;
 }
 
-.module p {
-    font-size: 15px;
-    line-height: 1.65;
+.full {
+    font-size: 13px;
+    font-weight: 500;
     color: var(--soft);
-    margin: 0 0 24px;
+    line-height: 1.45;
 }
 
-.tags {
+.description {
+    font-size: 13px;
+    color: var(--soft);
+    line-height: 1.6;
+    margin: 12px 0 16px;
+}
+
+/* Resource tags */
+
+.chips {
     display: flex;
     flex-wrap: wrap;
-    gap: 7px;
-    padding: 0;
-    margin: 0 0 24px;
-    list-style: none;
+    gap: 5px;
+    margin-bottom: 18px;
 }
 
-.tags li {
+.chip {
     font-family: var(--mono);
-    font-size: 10.5px;
-    color: var(--accent);
-    background: var(--tint);
-    padding: 5px 9px;
-    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 400;
+    background: #f3f4f1;
+    color: var(--soft);
+    border: 1px solid #e8e9e3;
+    padding: 2px 7px;
+    border-radius: 3px;
 }
 
-.module-action {
-    width: 100%;
-    margin-top: auto;
-    padding-top: 18px;
-    border-top: 1px solid var(--line);
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
+.cta {
     font-family: var(--mono);
     font-size: 12px;
+    font-weight: 400;
+    letter-spacing: .04em;
     color: var(--accent);
-}
-
-.arrow {
-    font-size: 21px;
-}
-
-a:focus-visible {
-    outline: 3px solid var(--blue);
-    outline-offset: 5px;
+    margin-top: auto;
 }
 
 /* Footer */
 
-.note {
-    margin: 28px 0 0;
-    font-size: 12px;
-    line-height: 1.6;
-    color: var(--soft);
-}
-
-footer {
-    background: var(--white);
-    border-top: 1px solid var(--line);
-}
-
 .foot {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    padding: 24px 0;
     font-family: var(--mono);
-    font-size: 10.5px;
-    color: var(--soft);
+    margin-top: auto;
+    padding-top: 40px;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: .04em;
+    color: var(--faint);
+    line-height: 1.8;
 }
 
 .foot a {
+    color: var(--accent);
     text-decoration: none;
 }
 
 .foot a:hover {
-    color: var(--blue);
+    text-decoration: underline;
 }
 
-/* Mobile */
+.disc {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.65;
+    color: var(--faint);
+    max-width: 760px;
+    margin: 14px 0 0;
+}
 
-@media (max-width: 720px) {
-    main {
-        padding: 50px 0;
-    }
+/* US and UK flags */
 
-    .modules {
+.flags {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.flags svg {
+    display: block;
+    height: 20px;
+    width: auto;
+    box-shadow: 0 0 0 1px rgba(22,32,43,.12);
+}
+
+/* Mobile layout */
+
+@media (max-width: 640px) {
+
+    .grid {
         grid-template-columns: 1fr;
-        gap: 18px;
     }
 
-    .module {
-        padding: 25px;
-        min-height: 300px;
+    .brand {
+        font-size: 48px;
     }
 
-    .wordmark {
-        font-size: 26px;
-    }
-
-    .hero {
-        margin-bottom: 35px;
+    .wrap {
+        padding-top: 44px;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .module {
+
+    .card {
         transition: none;
     }
 
-    .module:hover {
+    .card.live:hover {
         transform: none;
     }
 }
+
 </style>
 </head>
 
 <body>
 
-<!-- Navigation -->
-
-<header>
-    <nav class="wrap nav" aria-label="Main navigation">
-
-        <a class="wordmark" href="/">
-            Neph<em>Var</em> Proteome
-        </a>
-
-        <a class="navlink"
-           href="https://github.com/NephVar-Registry/nephvar-registry.github.io">
-            GitHub &#8599;
-        </a>
-
-    </nav>
-</header>
-
 <main class="wrap">
 
-    <!-- Landing page introduction -->
+    <!-- NephVar branding -->
 
-    <section class="hero">
+    <div class="kicker">
+        Building the future of precision nephrology, today.
+    </div>
 
-        <p class="kicker">NephVar Research Initiative</p>
+    <h1 class="brand">Neph<span class="v">Var</span></h1>
 
-        <h1>The kidney proteome</h1>
+    <p class="meta"
+       style="color:var(--accent);margin-top:18px;letter-spacing:.14em">
+        Precision Medicine Initiative
+    </p>
 
-        <p class="intro">
-            An integrated research portal for exploring the
-            molecular architecture of kidney disease,
-            connecting genetic variation with protein structure
-            and post-translational regulation.
-        </p>
-
-    </section>
+    <p class="tag">
+        NephVar aims to be a <em>molecular dictionary</em>
+        for nephrologists, integrating genetic variation,
+        protein biophysics and proteomic data to define
+        the molecular architecture of kidney disease and
+        inform precision medicine research.
+    </p>
 
     <hr class="rule">
 
-    <section aria-labelledby="resources">
+    <!-- Research resources -->
 
-        <h2 class="section-label" id="resources">
-            Explore the resources
-        </h2>
+    <h2 class="shead">Research Resources</h2>
 
-        <div class="modules">
+    <div class="grid">
 
-            <!-- MODULE 1: NEPHVAR -->
+        <!-- 01: NephVar Registry -->
 
-            <a class="module"
-               href="https://nephvar.github.io/NephVar">
+        <a class="card live" href="/NephVar/">
 
-                <div class="module-icon">
-                    <svg viewBox="0 0 40 40"
-                         fill="none"
-                         stroke="currentColor"
-                         stroke-width="1.8"
-                         stroke-linecap="round"
-                         aria-hidden="true">
+            <div class="cnum">01 &mdash;</div>
 
-                        <path d="M9 4c18 0 4 32 22 32
-                                 M31 4C13 4 27 36 9 36
-                                 M13 9h14
-                                 M14 15h12
-                                 M14 25h12
-                                 M13 31h14"/>
-                    </svg>
-                </div>
+            <div class="abbr">NephVar</div>
 
-                <span class="module-label">
-                    Genetic variants and Protein Biophysics
-                </span>
+            <div class="full">
+                Genetic Variants and Protein Biophysics
+            </div>
 
-                <h2>NephVar</h2>
+            <p class="description">
+                Explore genetic variants, variant
+                classification, protein structures and
+                the molecular architecture of early-onset
+                chronic kidney disease.
+            </p>
 
-                <p>
-                    Explore the original NephVar registry and
-                    its supplementary datasets on genetic
-                    variants, variant classification and the
-                    molecular architecture of early-onset
-                    chronic kidney disease.
-                </p>
+            <div class="chips">
+                <span class="chip">Genetic variants</span>
+                <span class="chip">Protein structures</span>
+                <span class="chip">Variant classification</span>
+            </div>
 
-                <ul class="tags">
-                    <li>Genetic variants</li>
-                    <li>Protein structures</li>
-                    <li>Variant classification</li>
-                </ul>
+            <div class="cta">
+                Open database &rarr;
+            </div>
 
-                <span class="module-action">
-                    Explore NephVar
-                    <span class="arrow">&#8594;</span>
-                </span>
+        </a>
 
-            </a>
+        <!-- 02: Phosphoproteome -->
 
-            <!-- MODULE 2: PHOSPHOPROTEOME -->
+        <a class="card live" href="/Phosphoproteome/">
 
-            <a class="module phospho"
-               href="https://nephvar.github.io/Phosphoproteome/">
+            <div class="cnum">02 &mdash;</div>
 
-                <div class="module-icon">
-                    <svg viewBox="0 0 40 40"
-                         fill="none"
-                         stroke="currentColor"
-                         stroke-width="1.8"
-                         stroke-linecap="round"
-                         aria-hidden="true">
+            <div class="abbr">Phosphoproteome</div>
 
-                        <path d="M5 28c5-14 10 9 16-6s9-5 14-12"/>
-                        <circle cx="11" cy="15" r="5"/>
-                        <path d="M11 20v5
-                                 M9.5 17v-4h2
-                                 a1 1 0 0 1 0 2h-2"/>
-                        <circle cx="29" cy="29" r="5"/>
-                        <path d="M27.5 31v-4h2
-                                 a1 1 0 0 1 0 2h-2
-                                 M29 24v-7"/>
-                    </svg>
-                </div>
+            <div class="full">
+                Post-translational Modifications
+            </div>
 
-                <span class="module-label">
-                    Post-translational modifications
-                </span>
+            <p class="description">
+                Explore phosphorylation in kidney
+                disease-associated proteins, kinase
+                recognition motifs, intrinsic disorder
+                and variant-associated changes in
+                phosphorylation.
+            </p>
 
-                <h2>Phosphoproteome</h2>
+            <div class="chips">
+                <span class="chip">Phosphosites</span>
+                <span class="chip">Kinase motifs</span>
+                <span class="chip">Intrinsic disorder</span>
+            </div>
 
-                <p>
-                    Explore phosphorylation in kidney
-                    disease-associated proteins, including
-                    phosphosites, kinase recognition motifs,
-                    intrinsic disorder and variant-associated
-                    changes in phosphorylation.
-                </p>
+            <div class="cta">
+                Open database &rarr;
+            </div>
 
-                <ul class="tags">
-                    <li>Phosphosites</li>
-                    <li>Kinase motifs</li>
-                    <li>Intrinsic disorder</li>
-                </ul>
-
-                <span class="module-action">
-                    Explore Phosphoproteome
-                    <span class="arrow">&#8594;</span>
-                </span>
-
-            </a>
-
-        </div>
-
-        <p class="note">
-            For research use. Data and computational predictions
-            are not intended for clinical decision-making.
-        </p>
-
-    </section>
-
-</main>
-
-<!-- Footer -->
-
-<footer>
-    <div class="wrap foot">
-
-        <span>NephVar &middot; Kidney Proteome</span>
-
-        <a href="https://github.com/NephVar-Registry/nephvar-registry.github.io">
-            Source code and data &#8599;
         </a>
 
     </div>
-</footer>
+
+    <!-- Footer -->
+
+    <footer class="foot">
+
+        &copy; NephVar Precision Medicine Initiative.
+        &middot;
+
+        <a href="https://github.com/NephVar-Registry">
+            GitHub
+        </a>
+
+        <p class="disc">
+            Individual resources are subject to their
+            respective licenses.
+        </p>
+
+        <!-- American and British flags -->
+
+        <div class="flags" aria-label="United States and United Kingdom">
+
+            <!-- United States -->
+
+            <svg viewBox="0 0 247 130"
+                 role="img"
+                 aria-label="United States flag"
+                 xmlns="http://www.w3.org/2000/svg">
+
+                <title>United States</title>
+
+                <rect width="247" height="130" fill="#fff"/>
+
+                <path d="M0 5H247 M0 25H247 M0 45H247
+                         M0 65H247 M0 85H247 M0 105H247
+                         M0 125H247"
+                      stroke="#B31942"
+                      stroke-width="10"/>
+
+                <rect width="98.8" height="70" fill="#0A3161"/>
+
+                <defs>
+
+                    <polygon id="us-star"
+                        points="0,-3.05
+                                .685,-.943
+                                2.901,-.943
+                                1.108,.36
+                                1.793,2.468
+                                0,1.165
+                                -1.793,2.468
+                                -1.108,.36
+                                -2.901,-.943
+                                -.685,-.943"
+                        fill="#fff"/>
+
+                    <g id="six-stars">
+                        <use href="#us-star" x="8.233"/>
+                        <use href="#us-star" x="24.700"/>
+                        <use href="#us-star" x="41.167"/>
+                        <use href="#us-star" x="57.633"/>
+                        <use href="#us-star" x="74.100"/>
+                        <use href="#us-star" x="90.567"/>
+                    </g>
+
+                    <g id="five-stars">
+                        <use href="#us-star" x="16.467"/>
+                        <use href="#us-star" x="32.933"/>
+                        <use href="#us-star" x="49.400"/>
+                        <use href="#us-star" x="65.867"/>
+                        <use href="#us-star" x="82.333"/>
+                    </g>
+
+                </defs>
+
+                <use href="#six-stars" y="7"/>
+                <use href="#five-stars" y="14"/>
+                <use href="#six-stars" y="21"/>
+                <use href="#five-stars" y="28"/>
+                <use href="#six-stars" y="35"/>
+                <use href="#five-stars" y="42"/>
+                <use href="#six-stars" y="49"/>
+                <use href="#five-stars" y="56"/>
+                <use href="#six-stars" y="63"/>
+
+            </svg>
+
+            <!-- United Kingdom -->
+
+            <svg viewBox="0 0 60 30"
+                 role="img"
+                 aria-label="United Kingdom flag"
+                 xmlns="http://www.w3.org/2000/svg">
+
+                <title>United Kingdom</title>
+
+                <defs>
+                    <clipPath id="uk-diagonal">
+                        <path d="M30 15H60V30Z
+                                 M30 15V30H0Z
+                                 M30 15H0V0Z
+                                 M30 15V0H60Z"/>
+                    </clipPath>
+                </defs>
+
+                <rect width="60" height="30" fill="#012169"/>
+
+                <path d="M0 0L60 30M60 0L0 30"
+                      stroke="#fff"
+                      stroke-width="6"/>
+
+                <path d="M0 0L60 30M60 0L0 30"
+                      stroke="#C8102E"
+                      stroke-width="4"
+                      clip-path="url(#uk-diagonal)"/>
+
+                <path d="M30 0V30M0 15H60"
+                      stroke="#fff"
+                      stroke-width="10"/>
+
+                <path d="M30 0V30M0 15H60"
+                      stroke="#C8102E"
+                      stroke-width="6"/>
+
+            </svg>
+
+        </div>
+
+    </footer>
+
+</main>
 
 </body>
 </html>
